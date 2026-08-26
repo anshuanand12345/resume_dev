@@ -1,408 +1,528 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anshu Anand — Frontend Engineer</title>
+<meta name="description" content="React / MERN / Next.js engineer with 3.5 years building enterprise SaaS platforms, dashboards and design-to-production UI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-    html {
-  scroll-behavior: smooth;
-}
-    .work-card{
-        width: 250px;
-        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-    }
-    .work-card:hover{
-        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;  
-          }
-          
-  @keyframes oscillate {
-    0%, 100% {
-      transform: rotate(-1deg);
-    }
-    50% {
-      transform: rotate(1deg);
-    }
+  :root {
+    --color-bg: #161826;
+    --color-surface: #232532;
+    --color-text: #e9e9ed;
+    --color-accent: #9184d9;
+    --color-accent-2: #a7a1db;
+    --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
+
+    --color-neutral-700: #595d6c;
+    --color-neutral-800: #3f424d;
+    --color-neutral-900: #292b31;
+
+    --color-accent-300: #d2cefd;
+    --color-accent-900: #2b2741;
+
+    --font-heading: "Inter", system-ui, sans-serif;
+    --font-heading-weight: 500;
+    --font-body: "Inter", system-ui, sans-serif;
+
+    --space-2: 5.6px;
+    --space-3: 8.4px;
+
+    --radius-md: 8px;
+
+    --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,0.65);
   }
 
-  .animate-oscillate {
-    animation: oscillate 2s ease-in-out infinite;
-    transform-origin: top center;
+  * , *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html { overflow-x: hidden; }
+  body { margin: 0; font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); font-size: 15px; line-height: 1.55; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  a { color: var(--color-accent-300); text-decoration: none; }
+  a:hover { color: var(--color-accent); }
+
+  h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); margin: 0; letter-spacing: -0.015em; }
+
+  .eyebrow {
+    position: relative; display: inline-block; font-size: 13px; line-height: 14px;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent);
+    margin: 0 0 20px; padding-left: 56px;
+  }
+  .eyebrow::before {
+    content: ''; position: absolute; left: 0; top: 6px; width: 44px; height: 1px; background: var(--color-accent);
   }
 
+  .divider { height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px calc(100% - 48px), transparent); }
 
+  .nav {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px;
+    padding: 16px clamp(20px, 5vw, 72px);
+    position: sticky; top: 0; z-index: 20; backdrop-filter: blur(6px);
+    background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  }
+  .nav-brand { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 18px; margin-right: auto; }
+  .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .nav a { color: var(--color-text); font-size: 14px; transition: color 0.2s ease; }
+  .nav a:hover, .nav a.active { color: var(--color-accent); }
+  .nav a.active { font-weight: 600; }
+  @media (max-width: 640px) {
+    .nav { padding: 14px 20px; gap: 10px 16px; }
+    .nav-links { gap: 14px; }
+    .nav a { font-size: 13px; }
+  }
+  @media (max-width: 420px) {
+    .nav-links { order: 3; flex-basis: 100%; justify-content: space-between; }
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; text-decoration: none;
+    font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+    font-size: 14px; line-height: 1.2; color: var(--color-text);
+    background: transparent; border: 1px solid transparent;
+    padding: var(--space-2) calc(var(--space-3) * 1.2);
+    border-radius: var(--radius-md);
+  }
+  .btn-primary { color: var(--color-accent); border-color: var(--color-accent); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); color: var(--color-accent); }
+  .btn-primary:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+  .btn-ghost { color: var(--color-accent); padding-inline: 2.8px; }
+  .btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); color: var(--color-accent); }
+  .btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+  .btn-block { width: 100%; margin-top: var(--space-2); }
+
+  .tag {
+    display: inline-flex; align-items: center; font-size: 11px;
+    letter-spacing: 0.02em; padding: 3px 10px; border-radius: 6px;
+  }
+  .tag-outline {
+    border: 1px solid var(--color-accent); color: var(--color-accent);
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .tag-outline:hover { transform: translateY(-2px); border-color: var(--color-accent); color: var(--color-accent-300); }
+
+  .field > label { display: block; font-size: 12px; margin-bottom: 5px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+  .input {
+    width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
+    font-size: 14px; color: var(--color-text); caret-color: var(--color-accent);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+  }
+  .input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+  .input:focus-visible { border-color: var(--color-accent); outline: none; }
+  textarea.input { min-height: 90px; resize: vertical; font-family: var(--font-body); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .hero-copy { opacity: 0; transform: translateY(16px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .hero-copy.in { opacity: 1; transform: translateY(0); }
+  .hero-photo { opacity: 0; transform: scale(0.94); transition: opacity 0.9s ease 0.1s, transform 0.9s ease 0.1s; }
+  .hero-photo.in { opacity: 1; transform: scale(1); }
+
+  .stat-num { font-family: var(--font-heading); font-size: 28px; color: var(--color-text); }
+  .stat-label { font-size: 13px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--color-text) 60%, transparent); margin-top: 4px; }
+
+  .split-word { display: inline-block; opacity: 0; transform: translateY(0.35em); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .split-active .split-word { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .split-word { transition: none; opacity: 1; transform: none; }
+  }
+
+  .hero-doodle path { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw-doodle 1.6s ease forwards 0.6s; }
+  .hero-doodle circle { fill: var(--color-accent); opacity: 0; animation: pop-in 0.4s ease forwards 2.1s; }
+  @keyframes draw-doodle { to { stroke-dashoffset: 0; } }
+  @keyframes pop-in { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-doodle path { animation: none; stroke-dashoffset: 0; }
+    .hero-doodle circle { animation: none; opacity: 1; }
+  }
+
+  .skill-hint { font-size: 12px; color: color-mix(in srgb, var(--color-text) 45%, transparent); margin: -8px 0 16px; }
+  .skill-carousel { display: flex; flex-direction: column; gap: 14px; }
+  .skill-card {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 16px;
+    background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+    padding: 18px; transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .skill-card:hover { border-color: var(--color-accent); transform: translateY(-2px); }
+  .skill-card-title { flex: 0 0 140px; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 60%, transparent); }
+  .skill-card-tags { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .skill-card { transition: none; }
+  }
+
+  .exp-stack-wrap { position: relative; margin-top: 20px; }
+  .exp-stack-item { position: sticky; top: 84px; padding-bottom: clamp(80px, 32vh, 280px); scroll-margin-top: 84px; }
+  .exp-stack-item:last-child { padding-bottom: 24px; }
+  .exp-stack-item:nth-child(1) { z-index: 1; }
+  .exp-stack-item:nth-child(2) { z-index: 2; }
+  .exp-stack-item:nth-child(3) { z-index: 3; }
+  .exp-stack-item:nth-child(4) { z-index: 4; }
+  .exp-card {
+    position: relative; overflow: hidden; border-radius: 28px;
+    background: linear-gradient(155deg, var(--color-surface), var(--color-neutral-900));
+    border: 1px solid var(--color-divider);
+    box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+    padding: clamp(28px, 4vw, 48px);
+    min-height: 380px;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; top: -35%; right: -15%; width: 60%; height: 70%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .exp-card-period { font-size: 13px; letter-spacing: 0.05em; color: color-mix(in srgb, var(--color-text) 55%, transparent); font-feature-settings: 'tnum' 1; position: relative; }
+  .exp-card-company { font-family: var(--font-heading); font-size: clamp(22px, 2.8vw, 30px); margin: 6px 0 2px; color: var(--color-text); position: relative; }
+  .exp-card-role { font-size: 14px; color: var(--color-accent); margin-bottom: 14px; position: relative; }
+  .exp-card-summary { font-size: 14.5px; line-height: 1.7; color: color-mix(in srgb, var(--color-text) 80%, transparent); max-width: 60ch; margin: 0 0 18px; position: relative; }
+  .exp-card-points { display: grid; gap: 4px; max-height: 190px; overflow-y: auto; padding-right: 6px; position: relative; }
+  .exp-point { border-top: 1px solid var(--color-divider); padding: 9px 0; }
+  .exp-point summary { cursor: pointer; list-style: none; font-weight: 600; font-size: 13.5px; color: var(--color-text); display: flex; align-items: baseline; gap: 8px; }
+  .exp-point summary::-webkit-details-marker { display: none; }
+  .exp-point summary::before { content: '+'; color: var(--color-accent); font-weight: 700; width: 12px; flex: none; }
+  .exp-point[open] summary::before { content: '−'; }
+  .exp-point p { font-size: 13px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 72%, transparent); margin: 8px 0 0 20px; }
+
+  .exp-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 20px; }
+  .exp-nav-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--color-divider); background: transparent;
+    color: var(--color-text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; line-height: 1; transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .exp-nav-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .exp-dots { display: flex; gap: 8px; }
+  .exp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-neutral-700); cursor: pointer; border: none; padding: 0; transition: background 0.2s ease, transform 0.2s ease; }
+  .exp-dot.active { background: var(--color-accent); transform: scale(1.3); }
+
+  @media (max-width: 720px) {
+    .exp-card { min-height: unset; }
+    .exp-stack-item { top: 64px; padding-bottom: clamp(48px, 18vh, 140px); }
+    .exp-stack-item:last-child { padding-bottom: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .exp-chip { transition: none; }
+  }
+
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(200px, 5fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding: clamp(56px, 10vw, 112px) 0 clamp(40px, 6vw, 72px); }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(260px, 4fr); gap: clamp(32px, 6vw, 72px); padding: clamp(48px, 7vw, 88px) 0 clamp(56px, 8vw, 96px); }
+  @media (max-width: 720px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
-<body class="bg-blue-50">
-    <!-- Header -->
-    <header class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
-        <div class="container mx-auto py-4 px-6 flex justify-center">
-            <!-- <h1 class="text-xl font-bold">H.</h1> -->
-            <nav>
-                <ul class="flex space-x-3 md:space-x-8">
-                    <li><a href="#" class="text-gray-700 hover:text-blue-500">Home</a></li>
-                    <li><a href="#about" class="text-gray-700 hover:text-blue-500">About</a></li>
-                    <li><a href="#skill" class="text-gray-700 hover:text-blue-500">Skill</a></li>
-                    <li><a href="#work" class="text-gray-700 hover:text-blue-500">Work</a></li>
-                    <li><a href="#Experience" class="text-gray-700 hover:text-blue-500">Experience</a></li>
-                    <li><a href="#contact" class="text-gray-700 hover:text-blue-500">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<body>
+<div style="min-height:100vh;background:radial-gradient(1100px 640px at 85% -120px, color-mix(in srgb, var(--color-accent-900) 65%, transparent), transparent 60%), radial-gradient(1000px 720px at -10% 40%, color-mix(in srgb, black 26%, transparent), transparent 55%), var(--color-bg);color:var(--color-text);font-family:var(--font-body);">
 
-    <!-- Hero Section -->
-    <section class="container mx-auto flex items-center justify-between py-12 px-6 border bg-white top-30 shadow-lg" style="margin-top: 20%;" md:style="margin-top: 12%;">
+  <nav class="nav">
+    <span class="nav-brand">Anshu Anand</span>
+    <div class="nav-links">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView()">Get in touch</button>
+  </nav>
+
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px);">
+
+    <!-- Hero -->
+    <section class="hero-grid">
+      <div class="hero-copy" id="hero-copy">
+        <span class="eyebrow">Frontend Engineer</span>
+        <h1 id="hero-h1" style="font-size:clamp(38px,5.6vw,64px);line-height:1.08;">Anshu Anand</h1>
+        <p style="font-size:17px;line-height:1.65;max-width:56ch;color:color-mix(in srgb, var(--color-text) 82%, transparent);margin:20px 0 0;">React / MERN / Next.js engineer with 3.5 years building enterprise SaaS platforms, dashboards and design-to-production UI — from cybersecurity threat consoles to large-scale framework migrations.</p>
+        <div style="display:flex;gap:8.4px;flex-wrap:wrap;margin-top:28px;">
+          <a href="mailto:anshu.anand12345@gmail.com" style="text-decoration:none;"><button type="button" class="btn btn-primary">Email me</button></a>
+          <button type="button" class="btn btn-ghost" onclick="document.getElementById('experience').scrollIntoView()">View experience</button>
+        </div>
+      </div>
+      <div class="hero-photo" id="hero-photo" style="justify-self:center;width:min(280px,100%);aspect-ratio:1/1;position:relative;">
+        <img src="img_pdf/profilepic.jpg" alt="Anshu Anand" style="width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:var(--shadow-lg);">
+        <svg class="hero-doodle" width="72" height="52" viewBox="0 0 72 52" style="position:absolute;top:-20px;right:-16px;" aria-hidden="true" focusable="false">
+          <path d="M2 34 C16 8, 28 46, 40 20 S62 6, 70 16" />
+          <circle cx="70" cy="16" r="3"></circle>
+        </svg>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- About -->
+    <section id="about" data-reveal-id="about" class="reveal" style="padding:clamp(48px,7vw,88px) 0;">
+      <span class="eyebrow">About</span>
+      <h2 style="font-size:clamp(24px,2.6vw,32px);margin:0 0 20px;">A frontend engineer who ships across the whole stack</h2>
+      <p style="font-size:15.5px;line-height:1.75;max-width:70ch;color:color-mix(in srgb, var(--color-text) 82%, transparent);margin:0 0 12px;">Frontend developer with a strong foundation in building responsive, user-friendly interfaces using JavaScript, React.js, HTML and CSS, styled with Tailwind CSS and Bootstrap. Comfortable turning Figma files into pixel-perfect, production-ready UI, and building on Next.js for server-side rendering and routing.</p>
+      <p style="font-size:15.5px;line-height:1.75;max-width:70ch;color:color-mix(in srgb, var(--color-text) 82%, transparent);margin:0 0 12px;">Backend-capable with Node.js, Express.js and Python, working with MongoDB and Mongoose. Builds Generative AI and Agentic AI systems on LLMs, multi-agent frameworks and prompt engineering to automate workflows, and holds automated test suites together with Playwright and Robot Framework.</p>
+      <div style="display:flex;gap:clamp(24px,6vw,72px);flex-wrap:wrap;margin-top:32px;">
+        <div><div class="stat-num">3.5 yrs</div><div class="stat-label">Professional experience</div></div>
+        <div><div class="stat-num">3</div><div class="stat-label">Companies</div></div>
+        <div><div class="stat-num">Bengaluru</div><div class="stat-label">Based in</div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Skills -->
+    <section id="skills" data-reveal-id="skills" class="reveal" style="padding:clamp(48px,7vw,88px) 0;">
+      <span class="eyebrow">Skills</span>
+      <h2 style="font-size:clamp(24px,2.6vw,32px);margin:0 0 24px;">Toolkit</h2>
+      <div id="skill-groups" class="skill-carousel"></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Experience -->
+    <section id="experience" data-reveal-id="experience" style="padding:clamp(48px,7vw,88px) 0;">
+      <div class="reveal">
+        <span class="eyebrow">Experience</span>
+        <h2 style="font-size:clamp(24px,2.6vw,32px);margin:0 0 8px;">Where I've worked</h2>
+        <div class="skill-hint">Roles I'm proud of — keep scrolling ↓</div>
+      </div>
+      <div class="exp-stack-wrap">
+        <div id="exp-stack"></div>
+        <div class="exp-nav">
+          <button type="button" class="exp-nav-btn" id="exp-prev" aria-label="Previous role">‹</button>
+          <div class="exp-dots" id="exp-dots"></div>
+          <button type="button" class="exp-nav-btn" id="exp-next" aria-label="Next role">›</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Contact -->
+    <section id="contact" data-reveal-id="contact" class="reveal contact-grid">
       <div>
-            <h2 class="text-4xl font-bold mb-4">Hi, I am <span class="text-blue-500">Anshu Anand</span></h2>
-            <p class="text-black mb-6">Frontend Developer!</p>
-            <p class="text-black mb-6">  I am a passionate frontend developer with expertise in crafting intuitive and visually appealing web interfaces. With a strong focus on creating seamless user experiences, I specialize in transforming ideas into interactive and responsive designs. Leveraging modern technologies like HTML, CSS, JavaScript, and frameworks, I ensure performance, accessibility, and functionality go hand in hand.
-            </p>
-            <div class="space-x-4 mb-8 mt-20">
-                <a href="https://drive.google.com/file/d/1V7LNSlGeQW8WTlHCSTAk4V77uRudZiPv/view?usp=sharing" download class="bg-blue-500 text-white px-6 py-2 rounded shadow hover:bg-blue-600">
-                    Download CV
-                  </a>               
-            </div>
-
+        <span class="eyebrow">Contact</span>
+        <h2 style="font-size:clamp(24px,2.6vw,32px);margin:0 0 16px;">Let's work together</h2>
+        <p style="font-size:15.5px;line-height:1.7;max-width:48ch;color:color-mix(in srgb, var(--color-text) 78%, transparent);margin:0 0 28px;">Open to frontend and full-stack roles. Reach out directly or send a note through the form.</p>
+        <div style="display:grid;gap:14px;font-size:15px;">
+          <div><span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Email&nbsp;&nbsp;</span><a href="mailto:anshu.anand12345@gmail.com">anshu.anand12345@gmail.com</a></div>
+          <div><span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Phone&nbsp;&nbsp;</span><span>+91 98806 27154</span></div>
+          <div><span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Location&nbsp;&nbsp;</span><span>Bengaluru, India</span></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a href="https://www.linkedin.com/in/anshu-anand-40928783/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 448 512" fill="currentColor"><path d="M100.28 448H7.4V148.9h92.88zm-46.44-338a53.79 53.79 0 1 1 53.79-53.8 53.79 53.79 0 0 1-53.79 53.8zM447.9 448h-92.68V302.4c0-34.7-.7-79.3-48.29-79.3-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.28 61.9 111.28 142.3z"/></svg>
+              LinkedIn
+            </a>
+            <span style="color:var(--color-neutral-700);">·</span>
+            <a href="https://github.com/anshuanand12345" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 496 512" fill="currentColor"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+              GitHub
+            </a>
+          </div>
         </div>
+      </div>
+      <form id="contact-form" style="display:grid;gap:16px;align-content:start;">
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input class="input" id="cf-name" name="name" type="text" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input class="input" id="cf-email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea class="input" id="cf-message" name="message" rows="4" placeholder="What are you working on?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+      </form>
     </section>
 
+    <footer style="padding:24px 0 40px;font-size:13px;color:color-mix(in srgb, var(--color-text) 50%, transparent);border-top:1px solid var(--color-divider);">© 2026 Anshu Anand. Built with care.</footer>
+  </div>
+</div>
 
+<script>
+(function () {
+  var skillGroups = [
+    { name: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'HTML', 'CSS'] },
+    { name: 'Frontend', items: ['React.js', 'Next.js', 'Redux', 'Tailwind CSS', 'Bootstrap'] },
+    { name: 'Backend', items: ['Node.js', 'Express.js'] },
+    { name: 'AI', items: ['Generative AI', 'Agentic AI', 'LangChain', 'LangGraph'] },
+    { name: 'Database', items: ['MongoDB', 'Mongoose'] },
+    { name: 'Testing', items: ['Playwright', 'Robot Framework'] },
+    { name: 'Design', items: ['Figma'] },
+  ];
 
-    <!-- About Me Section -->
-    <section class="container mx-auto py-12 px-6" id="about" style="margin-top: 5%;">
-        <h2 class="text-3xl font-bold mb-8">About Me</h2>
-        <div class="gap-8">
-            <div>
-                <p class="text-gray-600 mb-4">Versatile frontend developer skilled in building responsive, user-friendly interfaces with <span class="text-xl text-black">JavaScript</span>, <span class="text-xl text-black">React.js</span>, <span class="text-xl text-black">HTML</span>, and
-                    <span class="text-xl text-black"> CSS </span>. Experienced in designing pages with <span class="text-xl text-black"> Figma </span>, conducting thorough testing, and optimizing performance to ensure quality.
-                    Proficient in automated testing using <span class="text-xl text-black">Robot</span> Framework with expertise in the Browser library. Passionate about delivering
-                    seamless user experiences and modern web solutions.</p>
-                    <div class="flex flex-col md:flex-row justify-evenly">
-                      <!-- Name -->
-                      <div class="relative mb-8 flex flex-col items-center">
-                        <div class="bg-blue-500 text-white font-bold px-4 py-2 rounded-lg shadow-md">
-                          Name
-                        </div>
-                        <!-- Chain -->
-                        <div class="w-1 h-10 bg-gray-300"></div>
-                        <!-- Oscillating Value -->
-                        <div class="bg-gray-100 text-gray-700 font-medium px-6 py-2 rounded-lg border shadow-md animate-oscillate text-2xl">
-                          Anshu Anand
-                        </div>
-                      </div>
-                    
-                      <!-- Phone -->
-                      <div class="relative mb-8 flex flex-col items-center">
-                        <div class="bg-blue-500 text-white font-bold px-4 py-2 rounded-lg shadow-md">
-                          Phone
-                        </div>
-                        <!-- Chain -->
-                        <div class="w-1 h-10 bg-gray-300"></div>
-                        <!-- Oscillating Value -->
-                        <div class="bg-gray-100 text-gray-700 font-medium px-6 py-2 rounded-lg border shadow-md animate-oscillate text-2xl">
-                          9880627154
-                        </div>
-                      </div>
-                    
-                      <!-- Email -->
-                      <div class="relative flex flex-col items-center">
-                        <div class="bg-blue-500 text-white font-bold px-4 py-2 rounded-lg shadow-md">
-                          Email
-                        </div>
-                        <!-- Chain -->
-                        <div class="w-1 h-10 bg-gray-300"></div>
-                        <!-- Oscillating Value -->
-                        <div class="bg-gray-100 text-gray-700 font-medium px-6 py-2 rounded-lg border shadow-md animate-oscillate text-2xl">
-                          anshu.anand12345@gmail.com
-                        </div>
-                      </div>
-                    </div>
-                    
-                      
-                <h3 class="text-xl font-bold mb-4 mt-8">My Interests</h3>
-                <div class="flex space-x-4">
-                    <span class="bg-blue-100 text-blue-500 px-4 py-2 rounded">Music</span>
-                    <span class="bg-blue-100 text-blue-500 px-4 py-2 rounded">Travel</span>
-                    <span class="bg-blue-100 text-blue-500 px-4 py-2 rounded">Movie</span>
-                    <span class="bg-blue-100 text-blue-500 px-4 py-2 rounded">Cricket</span>
-                </div>
-            </div>
-        </div>
-    </section>
+  var experience = [
+    {
+      company: 'Dentsu Global Services',
+      role: 'Frontend Engineer',
+      period: 'Oct 2025 — May 2026',
+      summary: "Joined Dentsu's engineering team to modernize a legacy enterprise frontend, taking ownership of the migration path from Angular to React while keeping delivery steady across the wider platform.",
+      points: [
+        { head: 'Angular to React migration', text: 'Led the end-to-end migration of a legacy Angular codebase to React, redesigning component architecture and state management to improve maintainability, runtime performance and long-term scalability across the platform.' },
+        { head: 'Node.js runtime upgrade', text: "Directed the upgrade of the Node.js runtime to v24 across multiple projects, auditing the dependency graph, resolving breaking changes and restoring stable, reproducible builds for the wider engineering team." },
+        { head: 'Cross-team engineering support', text: 'Partnered with frontend teams to resolve production bugs and refactor legacy modules, providing hands-on support that kept the Angular-to-React transition on schedule without disrupting ongoing releases.' },
+      ],
+    },
+    {
+      company: 'Xten Networks',
+      role: 'Frontend Engineer',
+      period: 'Apr 2023 — May 2025',
+      summary: "Served as a core frontend engineer across Xten's cybersecurity product suite, owning UI architecture for several enterprise SaaS applications from design handoff through to production release.",
+      points: [
+        { head: 'Cybersecurity SaaS platforms', text: 'Led frontend development for multiple enterprise-grade cybersecurity SaaS applications built with React.js, Next.js and Tailwind CSS, designing component systems that balanced accessibility, modularity and real-time visibility into evolving threats.' },
+        { head: 'Corporate website revamp', text: "Designed and delivered a full redesign of the company's corporate website, translating Figma mockups into a responsive, production-ready interface that measurably improved user engagement and conversion." },
+        { head: 'Threat intelligence dashboards', text: 'Architected a dynamic dashboard system for visualizing live security telemetry — device logs, threats and alerts — combining charts, tables and interactive components fed by REST APIs into a highly responsive interface.' },
+        { head: 'SaaS subscription portal', text: 'Engineered a secure subscription management portal featuring role-based authentication and session handling, delivering a polished experience closely aligned with Figma specifications.' },
+        { head: 'Automated testing and quality', text: 'Implemented UI automation with Robot Framework and Cypress, achieving 99% test coverage that reduced regression bugs and strengthened confidence across CI/CD releases.' },
+        { head: 'Performance and mobile reach', text: 'Improved Core Web Vitals through code-splitting, lazy loading, memoization and tree-shaking, validated with regular Lighthouse audits, and extended the product to iOS and Android with React Native.' },
+      ],
+    },
+    {
+      company: 'Innovative Business Solutions',
+      role: 'Frontend Developer',
+      period: 'Jun 2022 — Mar 2023',
+      summary: 'Began my professional career at Innovative Business Solutions, building interactive client-facing applications and establishing reusable frontend foundations for the team.',
+      points: [
+        { head: 'Interactive frontend development', text: 'Built highly interactive, client-facing web applications with React.js and Tailwind CSS, applying modern UX/UI principles to deliver polished, production-quality interfaces.' },
+        { head: 'Reusable component architecture', text: 'Designed a library of modular, reusable UI components that reduced code duplication and accelerated feature delivery across the team.' },
+        { head: 'Figma-to-production execution', text: 'Translated detailed Figma designs into scalable, production-grade frontend architecture, ensuring pixel-perfect, responsive rendering across devices.' },
+        { head: 'API integration and state management', text: 'Integrated dynamic data through RESTful APIs and managed complex application state with Redux Toolkit, improving real-time interactivity and reducing perceived load latency.' },
+      ],
+    },
+  ];
 
-    <!-- Expertise Section -->
-    <section class="bg-white py-12" id="skill">
-        <div class="container mx-auto">
-            <h2 class="text-3xl font-bold mb-8 text-center">Why Choose Me</h2>
-              <h5 class="text-xl font-bold mb-8 text-center text-blue-500">Language</h5>
-              <div class="flex flex-col md:flex-row justify-center md:justify-evenly items-center">
-                <div class="work-card mt-4 md:mt-0">
-                  <div class="max-w-sm bg-white rounded-lg shadow-md overflow-hidden">
-                    <img class="w-full h-48 object-cover bg-white" src="img_pdf/html.png" alt="Card image cap">
-                    <div class="p-4">
-                      <h5 class="text-3xl font-semibold mb-2 text-center">HTML</h5>
-                    </div>
-                  </div>
-                </div>
-              
-                <div class="work-card mt-4 md:mt-0">
-                  <div class="max-w-sm bg-white rounded-lg shadow-md overflow-hidden">
-                    <img class="w-full h-48 object-cover bg-white" src="img_pdf/css.png" alt="Card image cap">
-                    <div class="p-4">
-                      <h5 class="text-3xl font-semibold mb-2 text-center">CSS</h5>
-                    </div>
-                  </div>
-                </div>
-              
-                <div class="work-card mt-4 md:mt-0">
-                  <div class="max-w-sm bg-white rounded-lg shadow-md overflow-hidden">
-                    <img class="w-full h-48 object-cover bg-white" src="img_pdf/js.png" alt="Card image cap">
-                    <div class="p-4">
-                      <h5 class="text-3xl font-semibold mb-2 text-center">JavaScript</h5>
-                    </div>
-                  </div>
-                </div>
-              
-                <div class="work-card mt-4 md:mt-0">
-                  <div class="max-w-sm bg-white rounded-lg shadow-md overflow-hidden">
-                    <img class="w-full h-48 object-cover bg-white" src="img_pdf/python.png" alt="Card image cap">
-                    <div class="p-4">
-                      <h5 class="text-3xl font-semibold mb-2 text-center">Python</h5>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              
-            <h5 class="text-xl font-bold mb-8 text-center text-blue-500 mt-8">Frameworks</h5>
-            <div class="flex flex-col md:flex-row justify-center md:justify-evenly items-center">
-                <div class="work-card mt-4 md:mt-0">
-                    <div class="max-w-sm bg-white rounded-lg shadow-md overflow-hidden">
-                        <img class="w-full h-48 object-cover bg-white" src="img_pdf/react.jpg" alt="Card image cap">
-                        <div class="p-4">
-                          <h5 class="text-3xl font-semibold mb-2 text-center">React</h5>
-                        </div>
-                      </div>
-                </div>
-                <div class="work-card mt-4 md:mt-0">
-                    <div class="max-w-sm bg-white rounded-lg shadow-md overflow-hidden">
-                        <img class="w-full h-48 object-cover bg-white" src="img_pdf/bootstrap.jpeg" alt="Card image cap">
-                        <div class="p-4">
-                          <h5 class="text-3xl font-semibold mb-2 text-center">Bootstrap</h5>
-                        </div>
-                      </div>
-                </div>
-                <div class="work-card mt-4 md:mt-0">
-                    <div class="max-w-sm bg-white rounded-lg shadow-md overflow-hidden">
-                        <img class="w-full h-48 object-cover bg-white" src="img_pdf/tailwind.png" alt="Card image cap">
-                        <div class="p-4">
-                          <h5 class="text-3xl font-semibold mb-2 text-center">Tailwind Css</h5>
-                        </div>
-                      </div>
-                </div>
-                <div class="work-card mt-4 md:mt-0">
-                    <div class="max-w-sm bg-white rounded-lg shadow-md overflow-hidden">
-                        <img class="w-full h-48 object-cover bg-white" src="img_pdf/playwright.png" alt="Card image cap">
-                        <div class="p-4">
-                          <h5 class="text-3xl font-semibold mb-2 text-center">Playwright</h5>
-                        </div>
-                      </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
 
-     <!-- Experience Section -->
-     <section class="container mx-auto py-12 px-6" id="Experience">
-        <h2 class="text-3xl font-bold mb-8 text-center">My Experience</h2>
-        <div style="display: flex; justify-content: space-between;">
-            <h2 class="text-2xl font-bold mb-2 text-blue-500">Xten Networks</h2>
-           <h2 class="text-lg mb-2 text-gray-600"> April, 2023 - Present </h2>
-        </div>
+  var skillsHtml = skillGroups.map(function (group) {
+    var tags = group.items.map(function (skill) {
+      return '<span class="tag tag-outline">' + esc(skill) + '</span>';
+    }).join('');
+    return (
+      '<div class="skill-card">' +
+      '<div class="skill-card-title">' + esc(group.name) + '</div>' +
+      '<div class="skill-card-tags">' + tags + '</div>' +
+      '</div>'
+    );
+  }).join('');
+  document.getElementById('skill-groups').innerHTML = skillsHtml;
 
-        <div class="border">
-            <div id="accordion">
-                <div class="card">
-                  <div class="card-header" id="headingOne">
-                    <h5 class="mb-0">
-                      <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                       <span class="text-2xl text-blue-500"> Website Development </span>               
-                    </button>
-                    </h5>
-                  </div>
-              
-                  <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
-                    <div class="card-body">
-                      <ul class="list-disc list-inside space-y-2">
-                        <li>Designed and developed the official website for XTEN NETWORKS, a cybersecurity firm specializing in proactive defense against cyber threats.</li>
-                          <li>Utilized <strong>HTML</strong>, <strong>Tailwind CSS</strong>, and <strong>JavaScript</strong> to create a responsive design and interactive elements.</li>
-                          <li>Created the user interface using <strong>Figma</strong> for clean and modern design aesthetics.</li>
-                          <li>Implemented a responsive navigation bar and visually appealing sections, such as "Our Values," "Our Goals," and "What We Do."</li>
-                          <li>Developed a structured footer with essential company links, contact details, and quick access resources.</li>
-                          <li>Focused on delivering a user-friendly experience with optimized performance and cross-device compatibility.</li>
-                          <li>Conducted thorough testing to ensure responsiveness, functionality, and seamless user interactions.</li>
-                          <li>Collaborated with stakeholders to align the website's design and functionality with business goals.</li>
-                      </ul>            
-                      </div>
-                  </div>
-                </div>
-                <div class="card">
-                  <div class="card-header" id="headingTwo">
-                    <h5 class="mb-0">
-                      <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                        <span class="text-2xl text-blue-500"> Dashboard Development </span>               
-                    </button>
-                    </h5>
-                  </div>
-                  <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
-                    <div class="card-body">
-                      <ul class="list-disc list-inside space-y-2">
-                        <li>Developed a <strong>Cybersecurity Threat Monitoring Dashboard</strong>, enabling visualization of real-time threats on monitored networks.</li>
-                        <li>Designed and implemented interactive <strong>charts</strong>, <strong>graphs</strong>, and a <strong>filterable table</strong> to efficiently manage and analyze specific threats.</li>
-                        <li>Added a <strong>Device Addition</strong> page to facilitate seamless integration of new devices into the system.</li>
-                        <li>Created a <strong>Policy Application</strong> page for easy management and implementation of security policies.</li>
-                        <li>Ensured <strong>responsiveness</strong> and <strong>scalability</strong> to handle large datasets and provide a smooth user experience across various devices.</li>
-                        <li>Utilized <strong>HTML</strong>, <strong>Tailwind CSS</strong>, and <strong>JavaScript</strong> to build dynamic visualizations and an intuitive, user-friendly interface.</li>
-                        <li>Performed <strong>automation testing</strong> using the <strong>Robot Framework</strong>, ensuring seamless functionality and reliability across features.</li>
-                        <li>Created automated test cases leveraging the Robot Framework's <strong>Browser library</strong> for efficient end-to-end testing of dashboard functionalities.</li>
-                        <li>Optimized performance to ensure fast loading, smooth interactions, and cross-browser compatibility.</li>
-                    </ul>
+  var experienceHtml = experience.map(function (job) {
+    var points = job.points.map(function (pt) {
+      return (
+        '<details class="exp-point"><summary>' + esc(pt.head) + '</summary>' +
+        '<p>' + esc(pt.text) + '</p></details>'
+      );
+    }).join('');
+    return (
+      '<div class="exp-stack-item"><div class="exp-card">' +
+      '<div class="exp-card-body">' +
+      '<div class="exp-card-period">' + esc(job.period) + '</div>' +
+      '<h3 class="exp-card-company">' + esc(job.company) + '</h3>' +
+      '<div class="exp-card-role">' + esc(job.role) + '</div>' +
+      '<p class="exp-card-summary">' + esc(job.summary) + '</p>' +
+      '<div class="exp-card-points">' + points + '</div>' +
+      '</div>' +
+      '</div></div>'
+    );
+  }).join('');
+  var expStack = document.getElementById('exp-stack');
+  expStack.innerHTML = experienceHtml;
 
-                    </div>
-                  </div>
-                </div>
-            
-              </div>
-        </div>
-    </section>
+  var expDotsWrap = document.getElementById('exp-dots');
+  var expItems = Array.prototype.slice.call(expStack.children);
+  function scrollToExpItem(i) {
+    i = Math.max(0, Math.min(expItems.length - 1, i));
+    expItems[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  expItems.forEach(function (item, i) {
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'exp-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to role ' + (i + 1));
+    dot.addEventListener('click', function () { scrollToExpItem(i); });
+    expDotsWrap.appendChild(dot);
+  });
+  var expDots = Array.prototype.slice.call(expDotsWrap.children);
 
+  document.getElementById('exp-prev').addEventListener('click', function () {
+    scrollToExpItem(expDots.findIndex(function (d) { return d.classList.contains('active'); }) - 1);
+  });
+  document.getElementById('exp-next').addEventListener('click', function () {
+    scrollToExpItem(expDots.findIndex(function (d) { return d.classList.contains('active'); }) + 1);
+  });
 
-    <!-- Blog Section -->
-    <section class="container mx-auto py-12 px-6" id="work">
-        <h2 class="text-3xl font-bold mb-8 text-center">My Work</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-white shadow-lg rounded-lg overflow-hidden relative group">
-                <a href="https://www.xtennetworks.com/" class="block">
-                    <div class="relative w-full h-full">
-                        <img src="img_pdf/website.png" alt="Blog Post" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-50 flex justify-center items-center opacity-0 group-hover:opacity-100 text-white font-bold text-xl">
-                            Click
-                        </div>
-                    </div>
-                </a>
-                <div class="p-4 flex justify-center items-center">
-                    <h3 class="text-lg font-bold text-gray-700 text-center">Xten Network Website</h3>
-                </div>
-            </div>
-            <div class="bg-white shadow-lg rounded-lg overflow-hidden relative group">
-                <a href="images.html" class="block">
-                    <div class="relative w-full h-full">
-                        <img src="img_pdf/xten.png" alt="Blog Post" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-50 flex justify-center items-center opacity-0 group-hover:opacity-100 text-white font-bold text-xl">
-                            Click
-                        </div>
-                    </div>
-                </a>
-                <div class="p-4 flex justify-center items-center">
-                    <h3 class="text-lg font-bold text-gray-700 text-center"> Xten Network Dashboard</h3>
-                </div>
-            </div>
-        </div>
-    </section>
+  var expStackObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var idx = expItems.indexOf(entry.target);
+      if (entry.intersectionRatio > 0.55) {
+        expDots.forEach(function (d, di) { d.classList.toggle('active', di === idx); });
+        entry.target.querySelector('.exp-card').classList.add('in');
+      }
+    });
+  }, { threshold: [0, 0.55, 1], rootMargin: '-84px 0px -20% 0px' });
+  expItems.forEach(function (item) { expStackObserver.observe(item); });
 
+  function splitWords(el) {
+    if (!el || el.getAttribute('data-split-done')) return;
+    var words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(function (w, i) {
+      return '<span class="split-word" style="transition-delay:' + (i * 70) + 'ms">' + esc(w) + '</span>';
+    }).join(' ');
+    el.setAttribute('data-split-done', '1');
+  }
 
-      <!-- Blog Section -->
-      <section class="container mx-auto py-12 px-6" id="work">
-        <h2 class="text-3xl font-bold mb-8 text-center">My Previous Work</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-white shadow-lg rounded-lg overflow-hidden relative group">
-                <a href="prevwork.html" class="block">
-                    <div class="relative w-full h-full">
-                        <img src="img_pdf/netflix1.png" alt="Blog Post" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-50 flex justify-center items-center opacity-0 group-hover:opacity-100 text-white font-bold text-xl">
-                            Click
-                        </div>
-                    </div>
-                </a>
-                <div class="p-4 flex justify-center items-center">
-                    <h3 class="text-lg font-bold text-gray-700 text-center">Netflix clone</h3>
-                </div>
-            </div>
-            <div class="bg-white shadow-lg rounded-lg overflow-hidden relative group">
-                <a href="https://anshuanand12345.github.io/PG/" class="block">
-                    <div class="relative w-full h-full">
-                        <img src="img_pdf/pg.png" alt="Blog Post" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-50 flex justify-center items-center opacity-0 group-hover:opacity-100 text-white font-bold text-xl">
-                            Click
-                        </div>
-                    </div>
-                </a>
-                <div class="p-4 flex justify-center items-center">
-                    <h3 class="text-lg font-bold text-gray-700 text-center"> PG App</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-    
+  splitWords(document.getElementById('hero-h1'));
 
-    <!-- Contact Section -->
-    <section class="bg-white py-12" id="contact">
-        <div class="container mx-auto gap-8">
-            
-                <h2 class="text-3xl font-bold mb-8 text-center">Get in Touch</h2>
-               
-            
-                <div class="flex flex-col md:flex-row md:justify-between items-center md:items-start mt-2.5 md:mt-0 text-center md:text-left">
-                  <div class="mt-2.5 md:mt-0">
-                    <h3 class="text-lg font-bold flex items-center justify-center md:justify-start">
-                      <i class="fa fa-phone" style="font-size:20px"></i>
-                      <span class="ml-2">Call Me</span>
-                    </h3>
-                    <p class="text-2xl">9880627154</p>
-                  </div>
-                  <div class="mt-2.5 md:mt-0">
-                    <h3 class="text-lg font-bold flex items-center justify-center md:justify-start">
-                      <i class="fa fa-envelope" style="font-size:20px"></i>
-                      <span class="ml-2">Email</span>
-                    </h3>
-                    <a href="https://mail.google.com/mail/u/0/#inbox" class="text-2xl">anshu.anand12345@gmail.com</a>
-                  </div>
-                  <div class="mt-2.5 md:mt-0">
-                    <h3 class="text-lg font-bold flex items-center justify-center md:justify-start">
-                      <i class="fa fa-map-marker" style="font-size:20px"></i>
-                      <span class="ml-2">Location</span>
-                    </h3>
-                    <p class="text-2xl">Bengaluru</p>
-                  </div>
-                </div>
-                
+  setTimeout(function () {
+    document.getElementById('hero-copy').classList.add('in');
+    document.getElementById('hero-photo').classList.add('in');
+    document.getElementById('hero-h1').classList.add('split-active');
+  }, 60);
 
-            <div class="flex justify-center space-x-4 mt-8">
-                
-                <a href="https://www.linkedin.com/in/anshu-anand-40928783/" class="hover:text-blue-500 text-black"> <i class="fa fa-linkedin-square" style="font-size:24px"></i>
-                   <span class="ml-2">LinkedIn</span> </a>
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[data-nav]'));
+  var sections = ['about', 'skills', 'experience', 'contact'].map(function (id) {
+    return document.getElementById(id);
+  });
 
-                   <a href="https://github.com/anshuanand12345" class="hover:text-blue-500 text-black"> <i class="fa fa-github" style="font-size:24px"></i>
+  sections.forEach(function (section) {
+    if (section) splitWords(section.querySelector('h2'));
+  });
 
-                    <span class="ml-2">Github</span> </a>
-            </div>
-        </div>
-    </section>
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var id = entry.target.getAttribute('data-reveal-id');
+      if (entry.isIntersecting) {
+        var revealEl = entry.target.classList.contains('reveal') ? entry.target : entry.target.querySelector('.reveal');
+        if (revealEl) revealEl.classList.add('in');
+        var h2 = entry.target.querySelector('h2');
+        if (h2) h2.classList.add('split-active');
+        if (entry.intersectionRatio > 0.3) {
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('data-nav') === id);
+          });
+        }
+      }
+    });
+  }, { threshold: [0, 0.3, 0.6], rootMargin: '-72px 0px -35% 0px' });
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 py-6">
-        <div class="container mx-auto text-center text-white">
-            <p class="mb-4">© All Rights Reserved</p>
-          
-        </div>
-    </footer>
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+  sections.forEach(function (section) {
+    if (section) observer.observe(section);
+  });
 
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('cf-name').value;
+    var email = document.getElementById('cf-email').value;
+    var message = document.getElementById('cf-message').value;
+    var body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+    window.location.href = 'mailto:anshu.anand12345@gmail.com?subject=' + encodeURIComponent('Portfolio contact from ' + name) + '&body=' + body;
+  });
+})();
+</script>
 </body>
 </html>
