@@ -157,20 +157,27 @@
     .skill-card { transition: none; }
   }
 
-  .exp-stack-wrap { position: relative; margin-top: 20px; }
-  .exp-stack-item { position: sticky; top: 84px; padding-bottom: clamp(80px, 32vh, 280px); scroll-margin-top: 84px; }
-  .exp-stack-item:last-child { padding-bottom: 24px; }
-  .exp-stack-item:nth-child(1) { z-index: 1; }
-  .exp-stack-item:nth-child(2) { z-index: 2; }
-  .exp-stack-item:nth-child(3) { z-index: 3; }
-  .exp-stack-item:nth-child(4) { z-index: 4; }
+  .exp-timeline { position: relative; margin-top: 24px; display: grid; gap: 32px; }
+  .exp-item { position: relative; padding-left: 40px; }
+  .exp-item::before {
+    content: ''; position: absolute; top: 32px; left: 13px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--color-bg); border: 2px solid var(--color-accent); z-index: 2;
+  }
+  .exp-item:not(:last-child)::after {
+    content: ''; position: absolute; top: 44px; bottom: -32px; left: 19px; width: 2px;
+    background: var(--color-neutral-700); z-index: 1;
+  }
+  @media (max-width: 640px) {
+    .exp-item { padding-left: 28px; }
+    .exp-item::before { left: 6px; }
+    .exp-item::after { left: 12px; }
+  }
   .exp-card {
     position: relative; overflow: hidden; border-radius: 28px;
     background: linear-gradient(155deg, var(--color-surface), var(--color-neutral-900));
     border: 1px solid var(--color-divider);
-    box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.45);
     padding: clamp(28px, 4vw, 48px);
-    min-height: 380px;
   }
   .exp-card::before {
     content: ''; position: absolute; top: -35%; right: -15%; width: 60%; height: 70%;
@@ -183,30 +190,15 @@
   .exp-card-summary { font-size: 14.5px; line-height: 1.7; color: color-mix(in srgb, var(--color-text) 80%, transparent); max-width: 60ch; margin: 0 0 18px; position: relative; }
   .exp-card-points { display: grid; gap: 4px; max-height: 190px; overflow-y: auto; padding-right: 6px; position: relative; }
   .exp-point { border-top: 1px solid var(--color-divider); padding: 9px 0; }
-  .exp-point summary { cursor: pointer; list-style: none; font-weight: 600; font-size: 13.5px; color: var(--color-text); display: flex; align-items: baseline; gap: 8px; }
+  .exp-point summary { cursor: pointer; list-style: none; font-weight: 600; font-size: 13.5px; color: var(--color-text); display: flex; align-items: baseline; gap: 8px; transition: color 0.2s ease; }
+  .exp-point summary:hover { color: var(--color-accent); }
   .exp-point summary::-webkit-details-marker { display: none; }
   .exp-point summary::before { content: '+'; color: var(--color-accent); font-weight: 700; width: 12px; flex: none; }
   .exp-point[open] summary::before { content: '−'; }
   .exp-point p { font-size: 13px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 72%, transparent); margin: 8px 0 0 20px; }
 
-  .exp-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 20px; }
-  .exp-nav-btn {
-    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--color-divider); background: transparent;
-    color: var(--color-text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    font-size: 16px; line-height: 1; transition: border-color 0.2s ease, color 0.2s ease;
-  }
-  .exp-nav-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
-  .exp-dots { display: flex; gap: 8px; }
-  .exp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-neutral-700); cursor: pointer; border: none; padding: 0; transition: background 0.2s ease, transform 0.2s ease; }
-  .exp-dot.active { background: var(--color-accent); transform: scale(1.3); }
-
-  @media (max-width: 720px) {
-    .exp-card { min-height: unset; }
-    .exp-stack-item { top: 64px; padding-bottom: clamp(48px, 18vh, 140px); }
-    .exp-stack-item:last-child { padding-bottom: 24px; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .exp-chip { transition: none; }
+    .exp-item { transition: none; }
   }
 
   .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(200px, 5fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding: clamp(56px, 10vw, 112px) 0 clamp(40px, 6vw, 72px); }
@@ -283,17 +275,9 @@
     <section id="experience" data-reveal-id="experience" style="padding:clamp(48px,7vw,88px) 0;">
       <div class="reveal">
         <span class="eyebrow">Experience</span>
-        <h2 style="font-size:clamp(24px,2.6vw,32px);margin:0 0 8px;">Where I've worked</h2>
-        <div class="skill-hint">Roles I'm proud of — keep scrolling ↓</div>
+        <h2 style="font-size:clamp(24px,2.6vw,32px);margin:0;">Where I've worked</h2>
       </div>
-      <div class="exp-stack-wrap">
-        <div id="exp-stack"></div>
-        <div class="exp-nav">
-          <button type="button" class="exp-nav-btn" id="exp-prev" aria-label="Previous role">‹</button>
-          <div class="exp-dots" id="exp-dots"></div>
-          <button type="button" class="exp-nav-btn" id="exp-next" aria-label="Next role">›</button>
-        </div>
-      </div>
+      <div id="exp-stack" class="exp-timeline"></div>
     </section>
 
     <div class="divider"></div>
@@ -373,9 +357,7 @@
       summary: "Served as a core frontend engineer across Xten's cybersecurity product suite, owning UI architecture for several enterprise SaaS applications from design handoff through to production release.",
       points: [
         { head: 'Cybersecurity SaaS platforms', text: 'Led frontend development for multiple enterprise-grade cybersecurity SaaS applications built with React.js, Next.js and Tailwind CSS, designing component systems that balanced accessibility, modularity and real-time visibility into evolving threats.' },
-        { head: 'Corporate website revamp', text: "Designed and delivered a full redesign of the company's corporate website, translating Figma mockups into a responsive, production-ready interface that measurably improved user engagement and conversion." },
         { head: 'Threat intelligence dashboards', text: 'Architected a dynamic dashboard system for visualizing live security telemetry — device logs, threats and alerts — combining charts, tables and interactive components fed by REST APIs into a highly responsive interface.' },
-        { head: 'SaaS subscription portal', text: 'Engineered a secure subscription management portal featuring role-based authentication and session handling, delivering a polished experience closely aligned with Figma specifications.' },
         { head: 'Automated testing and quality', text: 'Implemented UI automation with Robot Framework and Cypress, achieving 99% test coverage that reduced regression bugs and strengthened confidence across CI/CD releases.' },
         { head: 'Performance and mobile reach', text: 'Improved Core Web Vitals through code-splitting, lazy loading, memoization and tree-shaking, validated with regular Lighthouse audits, and extended the product to iOS and Android with React Native.' },
       ],
@@ -419,53 +401,26 @@
       );
     }).join('');
     return (
-      '<div class="exp-stack-item"><div class="exp-card">' +
-      '<div class="exp-card-body">' +
+      '<div class="exp-item reveal">' +
+      '<div class="exp-card">' +
       '<div class="exp-card-period">' + esc(job.period) + '</div>' +
       '<h3 class="exp-card-company">' + esc(job.company) + '</h3>' +
       '<div class="exp-card-role">' + esc(job.role) + '</div>' +
       '<p class="exp-card-summary">' + esc(job.summary) + '</p>' +
       '<div class="exp-card-points">' + points + '</div>' +
       '</div>' +
-      '</div></div>'
+      '</div>'
     );
   }).join('');
   var expStack = document.getElementById('exp-stack');
   expStack.innerHTML = experienceHtml;
 
-  var expDotsWrap = document.getElementById('exp-dots');
-  var expItems = Array.prototype.slice.call(expStack.children);
-  function scrollToExpItem(i) {
-    i = Math.max(0, Math.min(expItems.length - 1, i));
-    expItems[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  expItems.forEach(function (item, i) {
-    var dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'exp-dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', 'Go to role ' + (i + 1));
-    dot.addEventListener('click', function () { scrollToExpItem(i); });
-    expDotsWrap.appendChild(dot);
-  });
-  var expDots = Array.prototype.slice.call(expDotsWrap.children);
-
-  document.getElementById('exp-prev').addEventListener('click', function () {
-    scrollToExpItem(expDots.findIndex(function (d) { return d.classList.contains('active'); }) - 1);
-  });
-  document.getElementById('exp-next').addEventListener('click', function () {
-    scrollToExpItem(expDots.findIndex(function (d) { return d.classList.contains('active'); }) + 1);
-  });
-
-  var expStackObserver = new IntersectionObserver(function (entries) {
+  var expItemObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      var idx = expItems.indexOf(entry.target);
-      if (entry.intersectionRatio > 0.55) {
-        expDots.forEach(function (d, di) { d.classList.toggle('active', di === idx); });
-        entry.target.querySelector('.exp-card').classList.add('in');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('in');
     });
-  }, { threshold: [0, 0.55, 1], rootMargin: '-84px 0px -20% 0px' });
-  expItems.forEach(function (item) { expStackObserver.observe(item); });
+  }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+  Array.prototype.slice.call(expStack.children).forEach(function (item) { expItemObserver.observe(item); });
 
   function splitWords(el) {
     if (!el || el.getAttribute('data-split-done')) return;
